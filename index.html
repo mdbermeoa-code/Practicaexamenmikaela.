@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Mundo Mágico de Harry Potter</title>
+    <style>
+        /* Variables de Color */
+        :root {
+            --bg-principal: #0b0c10;
+            --bg-secundario: #1f2833;
+            --dorado: #c5a059;
+            --texto-claro: #c5c6c7;
+            --blanco: #ffffff;
+            --gryffindor: #740001;
+            --slytherin: #1a472a;
+            --ravenclaw: #0e1a40;
+            --hufflepuff: #ecb939;
+        }
+
+        /* Estilos Generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: var(--bg-principal);
+            color: var(--texto-claro);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            color: var(--dorado);
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        /* Navegación */
+        header {
+            background-color: rgba(31, 40, 51, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--dorado);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--dorado);
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--dorado);
+        }
+
+        /* Sección Hero */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1519074002996-a69e7ac46a42?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 1rem;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+            color: var(--blanco);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--dorado);
+            color: var(--bg-principal);
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--blanco);
+            transform: scale(1.05);
+        }
+
+        /* Secciones de Contenido */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .seccion-titulo {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .seccion-titulo::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--dorado);
+            margin: 10px auto 0;
+        }
+
+        /* Historia */
+        .historia-contenido {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .historia-texto {
+            flex: 1;
+            min-width: 300px;
+            font-size: 1.1rem;
+        }
+
+        .historia-texto p {
+            margin-bottom: 1.5rem;
+        }
+
+        .historia-img {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 8px;
+            border: 2px solid var(--dorado);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            max-height: 400px;
+            object-fit: cover;
+        }
+
+        /* Casas de Hogwarts */
+        .casas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .casa-card {
+            background-color: var(--bg-secundario);
+            border-radius: 8px;
+            overflow: hidden;
+            text-align: center;
+            padding: 2rem;
+            border-top: 5px solid transparent;
+            transition: transform 0.3s;
+        }
+
+        .casa-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .casa-card.gryffindor { border-top-color: var(--gryffindor); }
+        .casa-card.slytherin { border-top-color: var(--slytherin); }
+        .casa-card.ravenclaw { border-top-color: var(--ravenclaw); }
+        .casa-card.hufflepuff { border-top-color: var(--hufflepuff); }
+
+        .casa-card h3 {
+            margin-bottom: 1rem;
+            color: var(--blanco);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-secundario);
+            text-align: center;
+            padding: 2rem;
+            border-top: 2px solid var(--dorado);
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--dorado);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .historia-contenido {
+                flex-direction: column-reverse;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado y Navegación -->
+    <header>
+        <nav>
+            <a href="#" class="logo">Hogwarts Portal</a>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#historia">Historia</a></li>
+                <li><a href="#casas">Casas</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Sección de Inicio (Hero) -->
+    <section id="inicio" class="hero">
+        <h1>Bienvenido al Mundo Mágico</h1>
+        <p>Descubre la historia, los secretos y las casas de la escuela de Magia y Hechicería más famosa de todos los tiempos.</p>
+        <a href="#historia" class="btn">Comenzar el viaje</a>
+    </section>
+
+    <!-- Sección de Historia -->
+    <section id="historia">
+        <h2 class="seccion-titulo">La Leyenda de Harry Potter</h2>
+        <div class="historia-contenido">
+            <div class="historia-texto">
+                <p>Harry Potter es una serie de novelas fantásticas escrita por la autora británica J.K. Rowling, que narra las aventuras del joven aprendiz de magia y hechicería Harry Potter y sus amigos Hermione Granger y Ron Weasley, durante los años que pasan en el Colegio Hogwarts.</p>
+                <p>El argumento se centra en la lucha entre Harry Potter y el malvado mago Lord Voldemort, quien asesinó a los padres de Harry en su afán de conquistar el mundo mágico y someter al mundo de los muggles (personas no mágicas).</p>
+            </div>
+            <img class="historia-img" src="https://images.unsplash.com/photo-1598153346810-860daa814c4b?auto=format&fit=crop&w=600&q=80" alt="Libros de magia y varita">
+        </div>
+    </section>
+
+    <!-- Sección de Casas -->
+    <section id="casas">
+        <h2 class="seccion-titulo">Las Casas de Hogwarts</h2>
+        <div class="casas-grid">
+            <div class="casa-card gryffindor">
+                <h3>Gryffindor</h3>
+                <p>Valores: Coraje, valor, audacia y caballerosidad. Su símbolo es el león y sus colores son el escarlata y el oro.</p>
+            </div>
+            <div class="casa-card slytherin">
+                <h3>Slytherin</h3>
+                <p>Valores: Ambición, astucia, determinación y liderazgo. Su símbolo es la serpiente y sus colores son el verde y la plata.</p>
+            </div>
+            <div class="casa-card ravenclaw">
+                <h3>Ravenclaw</h3>
+                <p>Valores: Inteligencia, creatividad, sabiduría y originalidad. Su símbolo es el águila y sus colores son el azul y el bronce.</p>
+            </div>
+            <div class="casa-card hufflepuff">
+                <h3>Hufflepuff</h3>
+                <p>Valores: Justicia, lealtad, paciencia y trabajo duro. Su símbolo es el tejón y sus colores son el amarillo y el negro.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pie de Página -->
+    <footer>
+        <p>&copy; 2026 Sitio Fan de Harry Potter. Creado con fines educativos.</p>
+        <p>Más información en el <a href="https://www.wizardingworld.com/" target="_blank" rel="noopener noreferrer">Sitio Oficial de Wizarding World</a></p>
+    </footer>
+
+</body>
+</html>
